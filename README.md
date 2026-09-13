@@ -1,19 +1,19 @@
-# StableKE
+# StableME
 
-This is the repository for our paper [Stable Knowledge Editing in Large Language Models](https://arxiv.org/abs/2402.13048).
+Repository for **StableME: Stable Model Editing via Knowledge Augmentation for Large Language Models**.
 
-This paper introduces StableKE, a novel method for knowledge editing in large language models (LLMs), focusing on stability across multiple dimensions. 
+StableME is a model-editing method for large language models (LLMs) based on knowledge augmentation. It combines **Semantic Paraphrase Enhancement (SPE)** and **Contextual Description Enrichment (CDE)** with instruction fine-tuning to improve editing stability.
 
-StableKE incorporates Semantic Paraphrase Enhancement and Contextual Description Enrichment strategies to maintain edited, multi-hop, and unrelated knowledge stability, as well as general model capabilities. 
+This repository provides datasets and evaluation scripts for **MEBench**. The accompanying evaluation framework considers four dimensions: edited-knowledge stability, multi-hop knowledge stability, unrelated-knowledge stability, and general capability stability.
 
-We introduce KEBench, a novel benchmark specifically designed for assessing knowledge editing methods. This benchmark rigorously evaluates the stability of edited knowledge, its ripple effects across multi-hop knowledge integration, the preservation of unrelated knowledge.
+The original preprint was released as [Stable Knowledge Editing in Large Language Models](https://arxiv.org/abs/2402.13048) under the name StableKE.
 
 <img src="./figs/four_aspect_stability.png" width="600">
 
 ## Datasets
 
 ### Overview 
-The KEBench datasets are included in `dataset/`. There are three files:
+The MEBench datasets are included in `dataset/`. There are three files:
 * `edited_knowledge.json`: Edited Knowledge Stability reflects the performance of one-hop knowledge editing, focusing on the consistency and accuracy of edited knowledge.
 * `multi_hop_knowledge.json`: Multi-hop Knowledge Stability evaluates how well the edited knowledge integrates with existing knowledge across multiple steps.
 * `unrelated_knowledge.json`: Unrelated Knowledge Stability ensures that unrelated knowledge remains unchanged despite the editing process.
@@ -80,22 +80,22 @@ The dataset is saved as a list of dicts, each of which represents a data instanc
 ## Evaluation
 
 
-We include evaluation setups that we use in our paper.
+We include evaluation setups used in our paper. Run the following commands from the repository root.
 
 ### Edited facts (single-hop)
 For a single-hop problem, you can test the results output by the model by running the following code.
 ```
-python stableke/code/evaluate/edited_knowledge_check.py
+python code/evaluate/edited_knowledge_check.py
 ```
 ### Multi-hop questions (including CoT)
 For multi-hop problems that include COT, you can test the model results by running the following code.
 ```
-python stableke/code/evaluate/multi_hop_knowledge_check.py
+python code/evaluate/multi_hop_knowledge_check.py
 ```
 ### Unrelated facts (single-hop)
 For unrelated questions, you can test the model results by running the following code.
 ```
-python stableke/code/evaluate/unrelated_knowledge_check.py
+python code/evaluate/unrelated_knowledge_check.py
 ```
 ## Acknowledgments
 We would like to express our gratitude to the projects, research and development personnel associated with a portion of the MQuAKE dataset utilized in this project.
@@ -103,7 +103,7 @@ We would like to express our gratitude to the projects, research and development
 - [MQuAKE Paper](https://arxiv.org/abs/2305.14795)
 
 ## Citation
-If you use our code or dataset in your research, please cite our work:
+If you use our code or dataset in your research, please cite our work. The BibTeX below refers to the original arXiv preprint:
 
 
 ```bibtex
